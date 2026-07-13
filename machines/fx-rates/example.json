@@ -1,0 +1,4 @@
+{
+  "base": "EUR",
+  "symbols": ["USD", "GBP", "JPY"]
+}

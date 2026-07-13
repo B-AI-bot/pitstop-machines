@@ -1,0 +1,94 @@
+{
+  "id": "invoice-docx",
+  "version": "1.0.0",
+  "title": "Invoice DOCX",
+  "intro": "Render a professional DOCX invoice with computed line totals.",
+  "inputs_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["from", "to", "invoice_number", "lines"],
+    "properties": {
+      "from": {"$ref": "#/$defs/entity"},
+      "to": {"$ref": "#/$defs/client_entity"},
+      "invoice_number": {"type": "string", "minLength": 1},
+      "issue_date": {"type": "string", "minLength": 1},
+      "lines": {
+        "type": "array",
+        "minItems": 1,
+        "items": {"$ref": "#/$defs/invoice_line_item"}
+      },
+      "currency": {"type": "string", "minLength": 1, "default": "USD"},
+      "payment_terms": {"type": "string", "minLength": 1, "default": "Net 15"},
+      "payment_details": {
+        "anyOf": [{"$ref": "#/$defs/payment_details"}, {"type": "null"}],
+        "default": null
+      },
+      "tax_note": {"type": "string", "minLength": 1, "default": "No tax applicable"}
+    },
+    "$defs": {
+      "entity": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "address_lines"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "address_lines": {
+            "type": "array",
+            "minItems": 1,
+            "items": {"type": "string", "minLength": 1}
+          },
+          "email": {"type": ["string", "null"], "minLength": 1},
+          "phone": {"type": ["string", "null"], "minLength": 1},
+          "website": {"type": ["string", "null"], "minLength": 1},
+          "tagline": {"type": ["string", "null"], "minLength": 1}
+        }
+      },
+      "client_entity": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["company", "attention", "address_lines"],
+        "properties": {
+          "company": {"type": "string", "minLength": 1},
+          "attention": {"type": "string", "minLength": 1},
+          "address_lines": {
+            "type": "array",
+            "minItems": 1,
+            "items": {"type": "string", "minLength": 1}
+          },
+          "title": {"type": ["string", "null"], "minLength": 1}
+        }
+      },
+      "invoice_line_item": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["description", "unit_price"],
+        "properties": {
+          "description": {"type": "string", "minLength": 1},
+          "detail": {"type": ["string", "null"], "minLength": 1},
+          "quantity": {"type": "number", "exclusiveMinimum": 0, "default": 1.0},
+          "unit_price": {"type": "number", "minimum": 0},
+          "amount": {"type": ["number", "null"], "minimum": 0}
+        }
+      },
+      "payment_details": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "method": {"type": "string", "minLength": 1, "default": "Wire Transfer"},
+          "bank": {"type": ["string", "null"], "minLength": 1},
+          "beneficiary": {"type": ["string", "null"], "minLength": 1},
+          "routing_number": {"type": ["string", "null"], "minLength": 1},
+          "account_number": {"type": ["string", "null"], "minLength": 1},
+          "notes": {"type": ["string", "null"], "minLength": 1}
+        }
+      }
+    }
+  },
+  "outputs": {
+    "invoice.docx": {"type": "file", "description": "Rendered DOCX invoice."}
+  },
+  "execution": "remote",
+  "cost_class": "S",
+  "credit_price": 5,
+  "runtime": {"kind": "subprocess", "entrypoint": "run.py"}
+}

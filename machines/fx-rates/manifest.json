@@ -1,0 +1,26 @@
+{
+  "id": "fx-rates",
+  "version": "1.0.0",
+  "title": "FX Rates",
+  "intro": "Fetch latest foreign exchange rates from the European Central Bank via the Frankfurter API. Returns rates relative to a base currency.",
+  "inputs_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["base"],
+    "properties": {
+      "base": {"type": "string", "minLength": 3, "maxLength": 3, "pattern": "^[A-Z]{3}$"},
+      "symbols": {
+        "type": "array",
+        "items": {"type": "string", "minLength": 3, "maxLength": 3, "pattern": "^[A-Z]{3}$"},
+        "uniqueItems": true
+      }
+    }
+  },
+  "outputs": {
+    "rates.json": {"type": "file", "description": "JSON object with base currency, date, and exchange rates map."}
+  },
+  "execution": "remote",
+  "cost_class": "S",
+  "credit_price": 1,
+  "runtime": {"kind": "subprocess", "entrypoint": "run.py"}
+}

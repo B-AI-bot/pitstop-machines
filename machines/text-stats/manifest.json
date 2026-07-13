@@ -1,0 +1,22 @@
+{
+  "id": "text-stats",
+  "version": "1.0.0",
+  "title": "Text Stats",
+  "intro": "Compute deterministic statistics for a text: character, word, and line counts, plus the most frequent words. Returns a single stats.json artifact.",
+  "inputs_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["text"],
+    "properties": {
+      "text": {"type": "string", "minLength": 1, "maxLength": 200000},
+      "top_words": {"type": "integer", "minimum": 1, "maximum": 50, "default": 10}
+    }
+  },
+  "outputs": {
+    "stats.json": {"type": "file", "description": "JSON object with chars, words, lines, and a top_words frequency list."}
+  },
+  "execution": "remote",
+  "cost_class": "S",
+  "credit_price": 1,
+  "runtime": {"kind": "subprocess", "entrypoint": "run.py"}
+}
